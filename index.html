@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neural Network Trainer Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Neural Network Trainer Lab</h1>
+    <p>Train a tiny neural net on XOR and watch the decision boundary evolve in real time.</p>
+  </header>
+
+  <main>
+    <section class="panel viz">
+      <h2>Decision Surface</h2>
+      <canvas id="surface" width="700" height="440"></canvas>
+    </section>
+
+    <section class="panel controls">
+      <h2>Training Controls</h2>
+      <label>Learning rate
+        <input id="lr" type="range" min="0.01" max="1" step="0.01" value="0.18" />
+      </label>
+      <label>Epochs / tick
+        <input id="epochs" type="range" min="1" max="200" value="25" />
+      </label>
+      <label>Hidden neurons
+        <input id="hidden" type="range" min="2" max="10" value="5" />
+      </label>
+      <div class="actions">
+        <button id="toggle">Pause</button>
+        <button id="step">Step 200 Epochs</button>
+        <button id="reset">Reset Network</button>
+      </div>
+      <article class="stats">
+        <p>Epoch: <strong id="epoch">0</strong></p>
+        <p>Loss: <strong id="loss">0</strong></p>
+        <p>Accuracy: <strong id="acc">0%</strong></p>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
